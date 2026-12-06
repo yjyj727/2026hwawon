@@ -27,7 +27,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 
 <style>
 #deck{position:fixed;inset:0;overflow:hidden}
-.slogo{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);height:46px;width:auto;pointer-events:none;z-index:2}
+.slogo{position:absolute;left:24px;bottom:8px;height:62px;width:auto;pointer-events:none;z-index:2}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
 .slide{position:absolute;inset:0;padding:120px 110px 70px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s}
 .slide.on{opacity:1;visibility:visible}
@@ -332,22 +332,22 @@ tasks:()=>`<p class="eb">보고서 p.13 · 휴대폰 20쪽</p><h2>연구 과제�
  [3,'연구과제 2 · 개념 기반 탐구 학습 모델을 통한 수업 및 평가 혁신',['전문학습공동체 탐구 수업 연구','지역 IB 네트워크 역량 강화','수평공동체 수업 나눔·성찰','외부 전문가 연계 교원 연수']],
  [4,'연구과제 3 · 지역사회 연계 AI 중점 교육과정 및 융합 모델 발전',['진로 맞춤형 AI 교육과정 편성','AI 융합 특화 프로그램·수업','대학·전문기관 연계 AI 심화','AI 융합교육 지역사회 공유']]
 ].map(([c,t,it])=>`<div class="trow"><img src="img/char${c}.png" alt=""><h3>${t}</h3><div class="items">${it.map((x,i)=>`<p><b>${'가나다라'[i]}.</b>${x}</p>`).join('')}</div></div>`).join('')}</div>`,
-item:s=>`<div class="rep"><div class="win"><div class="wtop"><span><i></i> <i></i> <i></i></span><span class="pgtag rtag">${rp(s.rp)}</span></div><div class="wbody"><img class="page rpage" src="pages/p-${String(s.pdf).padStart(3,'0')}.jpg" alt="보고서 쪽" style="width:560px;height:792px"></div></div><img class="char" src="img/char${s.ch}.png" alt="" style="width:140px;left:-62px;bottom:-34px"></div>
+item:s=>`<div class="rep"><div class="win"><div class="wtop"><span><i></i> <i></i> <i></i></span><span class="pgtag rtag">${rp(s.rp)}</span></div><div class="wbody"><img class="page rpage" src="pages/p-${String(s.pdf).padStart(3,'0')}.jpg" alt="보고서 쪽" style="width:560px;height:792px"></div></div><img class="char" src="img/char${s.ch}.png" alt="" style="width:140px;left:-62px;bottom:40px"></div>
 <div class="rcol"><p class="eb">${s.eb}</p><h2>${s.h}</h2><div class="drow"><ul class="pts">${s.pts.map(x=>`<li>${x}</li>`).join('')}</ul>
 <div class="car"><button class="arr l" aria-label="이전 사진">‹</button><button class="arr r" aria-label="다음 사진">›</button><div class="frame">${s.figs.map((f,i)=>{const c=f.imgs.length;return `<div class="fig${f.diag?' diag':''}${i?'':' on'}" style="grid-template-columns:repeat(${c},minmax(0,1fr));grid-template-rows:minmax(0,1fr)">${f.imgs.map(u=>`<img src="${u}" alt="${f.cap}">`).join('')}</div>`}).join('')}</div>
 <div class="cap"><p class="fcap"></p><span class="cnt fpg"></span></div><div class="dots">${s.figs.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div></div></div>`,
-method:()=>`<p class="eb">보고서 p.76 · 휴대폰 83쪽</p><h2>연구 방법 · 운영 초기·사후 설문조사와 분석 방법</h2><div class="grow"><div style="position:relative">${pg(83,480,678)}<img class="char" src="img/char4.png" alt="" style="width:150px;left:-40px;bottom:-60px"></div><div class="txt">
+method:()=>`<p class="eb">보고서 p.76 · 휴대폰 83쪽</p><h2>연구 방법 · 운영 초기·사후 설문조사와 분석 방법</h2><div class="grow"><div style="position:relative">${pg(83,480,678)}<img class="char" src="img/char4.png" alt="" style="width:150px;left:-40px;bottom:30px"></div><div class="txt">
 <p>초기·사후 같은 문항으로 설문 (5점 척도)</p>
 <table><tr><th>대상</th><th>초기 → 사후</th><th>분석 방법</th></tr><tr><td>학생</td><td>221명 → 279명</td><td>독립표본 t검정</td></tr><tr><td>교사</td><td>33명 → 39명</td><td>Mann–Whitney U</td></tr><tr><td>학부모</td><td>49명 → 44명</td><td>Welch t검정</td></tr></table>
 <p>검증 영역 4개 · 신뢰도 α .90 이상</p></div></div>`,
-result:()=>`<p class="eb">보고서 p.78–85 · 휴대폰 85–92쪽</p><h2>연구 결과 요약</h2><div class="grow"><div style="position:relative">${pg(85,480,678)}<img class="char" src="img/char3.png" alt="" style="width:150px;left:-40px;bottom:-60px"></div><div class="txt">
+result:()=>`<p class="eb">보고서 p.78–85 · 휴대폰 85–92쪽</p><h2>연구 결과 요약</h2><div class="grow"><div style="position:relative">${pg(85,480,678)}<img class="char" src="img/char3.png" alt="" style="width:150px;left:-40px;bottom:30px"></div><div class="txt">
 <table><tr><th>과제</th><th>핵심 결과</th></tr><tr><td>과제 1</td><td>교사 4.22 → 4.64 (유의)</td></tr><tr><td>과제 2</td><td>PLC 참여 4.75 · 미참여 4.33</td></tr><tr><td>과제 3</td><td>학생·교사 모두 상승</td></tr><tr><td>만족도</td><td>참여 학생 평균 4.49</td></tr></table>
 <p>가장 도움 된 활동 1위: AI 융합교육 (32%)</p></div></div>`,
-concl:()=>`<p class="eb">보고서 p.88–89 · 휴대폰 95–96쪽</p><h2>결론</h2><div class="grow"><div style="position:relative">${pg(95,480,678)}<img class="char" src="img/char2.png" alt="" style="width:150px;left:-40px;bottom:-60px"></div><div class="txt">
+concl:()=>`<p class="eb">보고서 p.88–89 · 휴대폰 95–96쪽</p><h2>결론</h2><div class="grow"><div style="position:relative">${pg(95,480,678)}<img class="char" src="img/char2.png" alt="" style="width:150px;left:-40px;bottom:30px"></div><div class="txt">
 <p><b>가.</b> 맞춤형 교육과정: 학생의 높은 긍정 인식 유지, 운영 기반 확대</p>
 <p><b>나.</b> 탐구 수업·평가: 교사 인식 높음, PLC 참여 교사에서 더 높음</p>
 <p><b>다.</b> AI 융합교육: 학생 긍정 인식 지속, 교과·진로 연계 기반 강화</p></div></div>`,
-sugg:()=>`<p class="eb">보고서 p.90–91 · 휴대폰 97–98쪽</p><h2>제언</h2><div class="grow"><div style="position:relative">${pg(97,480,678)}<img class="char" src="img/char3.png" alt="" style="width:150px;left:-40px;bottom:-60px"></div><div class="txt">
+sugg:()=>`<p class="eb">보고서 p.90–91 · 휴대폰 97–98쪽</p><h2>제언</h2><div class="grow"><div style="position:relative">${pg(97,480,678)}<img class="char" src="img/char3.png" alt="" style="width:150px;left:-40px;bottom:30px"></div><div class="txt">
 <p><b>가.</b> 학년·진로 단계별 교육과정 체제로 구조화</p>
 <p><b>나.</b> W.I.T.H·AI 융합교육을 학교 특화 모델로</p>
 <p><b>다.</b> 전문학습공동체 중심 교원 연구 내실화</p>
