@@ -112,6 +112,26 @@ body.presenter #deck{position:absolute;inset:0}
 .svq p{font-size:40px;margin:0;line-height:1.35}
 .svq .cnt{font-family:'Do Hyeon';font-size:56px;color:var(--navy)}
 </style>
+<style>
+#adm{display:none;max-width:640px;margin:0 auto;padding:28px 18px;font-size:17px}
+body.admin #adm{display:block}body.admin #deck,body.admin #ctl{display:none}
+#adm h1{font-size:30px;margin:0 0 4px}#adm .q{color:var(--soft);margin:0 0 18px}
+#adm .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+#adm table{width:100%;border-collapse:collapse;font-size:20px}#adm td,#adm th{padding:10px;border-bottom:1px solid var(--line);text-align:left}
+#adm td:last-child,#adm th:last-child{text-align:right}
+#adm .row{display:flex;flex-wrap:wrap;gap:8px}
+#adm button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
+#adm button.p{background:var(--navy);color:#fff;border-color:var(--navy)}
+#adm button.d{color:#B3261E;border-color:#E5B5B0}
+#adm input{min-height:44px;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:0 12px;width:100%;margin-bottom:8px}
+#admMsg{color:var(--soft);min-height:1.4em}
+</style>
+<div id="adm"><h1 class="dh">교원 동의 재설문 · 관리자</h1><p class="q">IB DP 후보학교 신청에 동의하십니까? (익명)</p>
+<form class="card" id="admLogin"><input id="admE" type="email" placeholder="발표자 이메일" autocomplete="username"><input id="admP" type="password" placeholder="비밀번호" autocomplete="current-password"><button class="p" type="submit">로그인</button></form>
+<div id="admBody" hidden><div class="card"><p id="admState" class="dh" style="margin:0 0 8px;font-size:22px"></p>
+<table><tr><th>응답</th><th>인원</th><th>비율</th></tr><tr><td>찬성</td><td id="aA"></td><td id="pA"></td></tr><tr><td>반대</td><td id="aD"></td><td id="pD"></td></tr><tr><td>모르겠다</td><td id="aU"></td><td id="pU"></td></tr><tr><th>계</th><th id="aT"></th><th></th></tr></table></div>
+<div class="card row"><button id="admOpen" class="p">설문 열기</button><button id="admClose">설문 마감</button><button id="admPdf">결과 PDF</button><button id="admReset" class="d">응답 초기화</button></div></div>
+<p id="admMsg"></p></div>
 <div id="deck">
 <div id="stage"></div>
 </div>
@@ -327,13 +347,25 @@ end:()=>`<p class="msg">함께해 주셔서 감사합니다</p><div class="qrc">
 };
 const PRES=location.hash==='#presenter';
 const PHONE=matchMedia('(max-width: 820px)').matches||(matchMedia('(pointer: coarse)').matches&&matchMedia('(orientation: portrait)').matches);
-const VIEW=!PRES&&(location.hash==='#viewer'||(PHONE&&location.hash!=='#slides'));
-window.syncHooks={view:VIEW};
-addEventListener('hashchange',()=>{const h=location.hash;if((h==='#presenter')!==PRES||(h==='#viewer'&&!VIEW))location.reload()});
+const ADMIN=location.hash==='#admin';
+const VIEW=!PRES&&!ADMIN&&(location.hash==='#viewer'||(PHONE&&location.hash!=='#slides'));
+window.syncHooks={view:VIEW,admin:ADMIN};
+window.resultPdf=()=>{const c=window.syncHooks.lastVotes||{},a=c.agree||0,d=c.disagree||0,u=c.unsure||0,t=a+d+u,pc=n=>t?(Math.round(n/t*1000)/10)+'%':'-',now=new Date(),ds=`${now.getFullYear()}. ${now.getMonth()+1}. ${now.getDate()}. ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+   const w=window.open('','hwres');if(!w){alert('팝업이 차단되었습니다. 팝업을 허용해 주세요.');return}
+   w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>교원 동의 재설문 결과</title><style>body{font-family:'Malgun Gothic',sans-serif;margin:40px;color:#1E2232}h1{font-size:24px;margin:0 0 6px}p{margin:4px 0;font-size:15px}table{border-collapse:collapse;width:100%;margin-top:18px;font-size:16px}th,td{border:1px solid #999;padding:10px 14px;text-align:center}th{background:#E6E8EC}.bar{height:14px;background:#26318A}</style></head><body>
+<h1>IB DP 후보학교 신청 교원 동의 재설문 결과</h1><p>화원고등학교 · 출력 일시: ${ds}</p><p>문항: IB DP 후보학교 신청에 동의하십니까? (익명 응답)</p>
+<table><tr><th>응답</th><th>인원</th><th>비율</th></tr><tr><td>찬성</td><td>${a}명</td><td>${pc(a)}</td></tr><tr><td>반대</td><td>${d}명</td><td>${pc(d)}</td></tr><tr><td>모르겠다</td><td>${u}명</td><td>${pc(u)}</td></tr><tr><th>계</th><th>${t}명</th><th>${t?'100%':'-'}</th></tr></table>
+<p style="margin-top:14px;color:#555">비율은 응답자 기준이며 소수 첫째 자리에서 반올림했습니다.</p></body></html>`);w.document.close();setTimeout(()=>w.print(),400)};
+addEventListener('hashchange',()=>{const h=location.hash;if((h==='#admin')!==ADMIN||(h==='#presenter')!==PRES||(h==='#viewer'&&!VIEW))location.reload()});
 let room=null, live=false;
 const status=(t,ok)=>{const a=document.getElementById(VIEW?'vst':'sync');if(a)a.textContent=t;const d=document.getElementById('dot');if(d)d.classList.toggle('live',!!ok)};
 
-if(!VIEW){
+if(ADMIN){document.body.classList.add('admin');
+ const set=(id,v)=>document.getElementById(id).textContent=v;
+ window.syncHooks.onAdmin=(c,open)=>{const a=c.agree||0,d=c.disagree||0,u=c.unsure||0,t=a+d+u,pc=n=>t?(Math.round(n/t*1000)/10)+'%':'-';set('aA',a+'명');set('aD',d+'명');set('aU',u+'명');set('aT',t+'명');set('pA',pc(a));set('pD',pc(d));set('pU',pc(u));set('admState',open?'설문 진행 중':'설문 마감됨')};
+ document.getElementById('admPdf').onclick=()=>window.resultPdf();
+}
+if(!VIEW&&!ADMIN){
  const st=document.getElementById('stage');
  st.innerHTML=S.map(s=>`<section class="slide ${s.t==='cover'?'cover':''} ${s.t==='end'?'end':''} ${s.t==='item'?'item':''}" id="${s.id}">${bar(s.id)}${R[s.t](s)}</section>`).join('');
  if(PRES){document.body.classList.add('presenter');document.getElementById('pv').appendChild(document.getElementById('deck'));document.getElementById('ctl').style.display='none'}
@@ -360,12 +392,7 @@ if(!VIEW){
   document.getElementById('openAud').onclick=()=>{window.open(location.href.split('#')[0]+'#'+S[cur].id,'hwaud')};
   const ta=document.getElementById('note');ta.addEventListener('input',()=>{try{localStorage.setItem('note:'+ta.dataset.id,ta.value)}catch(e){}fitNote()});ta.addEventListener('keydown',e=>e.stopPropagation());
   let t0=Date.now();document.getElementById('tReset').onclick=()=>{t0=Date.now()};
-  document.getElementById('svPdf').onclick=()=>{const c=window.syncHooks.lastVotes||{},a=c.agree||0,d=c.disagree||0,u=c.unsure||0,t=a+d+u,pc=n=>t?(Math.round(n/t*1000)/10)+'%':'-',now=new Date(),ds=`${now.getFullYear()}. ${now.getMonth()+1}. ${now.getDate()}. ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-   const w=window.open('','hwres');if(!w){alert('팝업이 차단되었습니다. 팝업을 허용해 주세요.');return}
-   w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>교원 동의 재설문 결과</title><style>body{font-family:'Malgun Gothic',sans-serif;margin:40px;color:#1E2232}h1{font-size:24px;margin:0 0 6px}p{margin:4px 0;font-size:15px}table{border-collapse:collapse;width:100%;margin-top:18px;font-size:16px}th,td{border:1px solid #999;padding:10px 14px;text-align:center}th{background:#E6E8EC}.bar{height:14px;background:#26318A}</style></head><body>
-<h1>IB DP 후보학교 신청 교원 동의 재설문 결과</h1><p>화원고등학교 · 출력 일시: ${ds}</p><p>문항: IB DP 후보학교 신청에 동의하십니까? (익명 응답)</p>
-<table><tr><th>응답</th><th>인원</th><th>비율</th></tr><tr><td>찬성</td><td>${a}명</td><td>${pc(a)}</td></tr><tr><td>반대</td><td>${d}명</td><td>${pc(d)}</td></tr><tr><td>모르겠다</td><td>${u}명</td><td>${pc(u)}</td></tr><tr><th>계</th><th>${t}명</th><th>${t?'100%':'-'}</th></tr></table>
-<p style="margin-top:14px;color:#555">비율은 응답자 기준이며 소수 첫째 자리에서 반올림했습니다.</p></body></html>`);w.document.close();setTimeout(()=>w.print(),400)};setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);document.getElementById('clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500)}
+  document.getElementById('svPdf').onclick=()=>window.resultPdf();setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);document.getElementById('clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500)}
  document.getElementById('bn').onclick=next;document.getElementById('bp').onclick=prev;
  document.getElementById('deck').addEventListener('click',e=>{if(e.target.closest('#ctl'))return;const t=e.target.closest('[data-go]');if(t){show(S.findIndex(s=>s.id===t.dataset.go));return}const a=e.target.closest('.arr');if(a){photo(a.classList.contains('r')?1:-1);return}(e.clientX<innerWidth/4?prev:next)()});
  const start=S.findIndex(s=>'#'+s.id===location.hash);quiet=true;show(start>0?start:0);quiet=false;
@@ -414,7 +441,15 @@ try{
  const {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signInAnonymously}=await import(B+"firebase-auth.js");
  const app=initializeApp(cfg),db=getDatabase(app),auth=getAuth(app),H=window.syncHooks,live=ref(db,"live");
  const conn=ref(db,".info/connected");let online=false;
- if(H.view){
+ if(H.admin){
+  const msg=t=>document.getElementById('admMsg').textContent=t;let votes={},open=false,unv=null,uno=null;
+  const draw=()=>H.onAdmin&&H.onAdmin(votes,open);
+  onAuthStateChanged(auth,u=>{const ok=u&&!u.isAnonymous;document.getElementById('admLogin').hidden=!!ok;document.getElementById('admBody').hidden=!ok;if(unv){unv();unv=null}if(uno){uno();uno=null}if(ok){unv=onValue(ref(db,'survey/votes'),s=>{const c={agree:0,disagree:0,unsure:0};s.forEach(x=>{const v=x.val();if(c[v]!==undefined)c[v]++});votes=c;H.lastVotes=c;draw()},e=>msg('읽기 권한 오류: 보안 규칙을 확인하세요'));uno=onValue(ref(db,'survey/open'),s=>{open=s.val()===true;draw()})}});
+  document.getElementById('admLogin').onsubmit=async e=>{e.preventDefault();try{await signInWithEmailAndPassword(auth,document.getElementById('admE').value.trim(),document.getElementById('admP').value);msg('')}catch(x){msg('로그인 실패: 이메일과 비밀번호를 확인하세요')}};
+  document.getElementById('admOpen').onclick=()=>set(ref(db,'survey/open'),true).then(()=>msg('설문을 열었습니다')).catch(()=>msg('권한 오류'));
+  document.getElementById('admClose').onclick=()=>set(ref(db,'survey/open'),false).then(()=>msg('설문을 마감했습니다')).catch(()=>msg('권한 오류'));
+  document.getElementById('admReset').onclick=()=>{if(!confirm('모든 응답을 삭제할까요? 되돌릴 수 없습니다.'))return;set(ref(db,'survey/votes'),null).then(()=>msg('응답을 초기화했습니다')).catch(()=>msg('초기화 권한이 없습니다: 보안 규칙을 확인하세요'))};
+ }else if(H.view){
   onValue(conn,s=>{online=!!s.val();H.status(online?"발표와 연결됨":"연결 중…",online)});
   onValue(live,s=>{const v=s.val();if(!v)return;if(v.p)H.onRemote&&H.onRemote(v.p);H.onMode&&H.onMode(v.mode||"")});
   onValue(ref(db,"survey/open"),s=>H.onOpen&&H.onOpen(s.val()===true));
