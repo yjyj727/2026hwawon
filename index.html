@@ -27,6 +27,7 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 
 <style>
 #deck{position:fixed;inset:0;overflow:hidden}
+.slogo{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);height:46px;width:auto;pointer-events:none;z-index:2}
 #stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center}
 .slide{position:absolute;inset:0;padding:120px 110px 70px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s}
 .slide.on{opacity:1;visibility:visible}
@@ -392,7 +393,7 @@ if(ADMIN){document.body.classList.add('admin');
 }
 if(!VIEW&&!ADMIN){
  const st=document.getElementById('stage');
- st.innerHTML=S.map(s=>`<section class="slide ${s.t==='cover'?'cover':''} ${s.t==='end'?'end':''} ${s.t==='item'?'item':''}" id="${s.id}">${bar(s.id)}${R[s.t](s)}</section>`).join('');
+ st.innerHTML=S.map(s=>`<section class="slide ${s.t==='cover'?'cover':''} ${s.t==='end'?'end':''} ${s.t==='item'?'item':''}" id="${s.id}">${bar(s.id)}${R[s.t](s)}<img class="slogo" src="img/logo.png" alt="화원고등학교 로고"></section>`).join('');
  if(PRES){document.body.classList.add('presenter');document.getElementById('pv').appendChild(document.getElementById('deck'));document.getElementById('ctl').style.display='none'}
  const fit=()=>{const box=PRES?document.getElementById('pv'):null,w=box?box.clientWidth:innerWidth,h=box?box.clientHeight:innerHeight,k=Math.min(w/1920,h/1080);st.style.transform=`translate(-50%,-50%) scale(${k})`};
  addEventListener('resize',fit);fit();
