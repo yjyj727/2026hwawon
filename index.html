@@ -69,7 +69,7 @@ body.presenter #deck{position:absolute;inset:0}
 #note:focus-visible{outline:3px solid #F3A46E}
 </style>
 <div id="pres"><div id="pv"></div>
-<div class="ptop"><span class="big" id="clock">00:00</span><button id="tReset">시간 초기화</button><button id="pPrev">‹ 이전</button><button id="pNext">다음 ›</button><button id="openAud">청중 화면 열기</button></div>
+<div class="ptop"><span class="big" id="clock">00:00</span><button id="tReset">시간 초기화</button><button id="pPrev">‹ 이전</button><button id="pNext">다음 ›</button><button id="openAud">청중 화면 열기</button><button id="svPdf">설문 결과 PDF</button></div>
 <div class="pnote"><div class="meta"><span id="pTitle"></span><span id="pStep"></span></div><textarea id="note" aria-label="발표 원고"></textarea><div class="nx" id="pNextT"></div></div></div>
 <style>
 /* IB · 설문 */
@@ -359,7 +359,13 @@ if(!VIEW){
  if(PRES){document.getElementById('pPrev').onclick=prev;document.getElementById('pNext').onclick=next;
   document.getElementById('openAud').onclick=()=>{window.open(location.href.split('#')[0]+'#'+S[cur].id,'hwaud')};
   const ta=document.getElementById('note');ta.addEventListener('input',()=>{try{localStorage.setItem('note:'+ta.dataset.id,ta.value)}catch(e){}fitNote()});ta.addEventListener('keydown',e=>e.stopPropagation());
-  let t0=Date.now();document.getElementById('tReset').onclick=()=>{t0=Date.now()};setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);document.getElementById('clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500)}
+  let t0=Date.now();document.getElementById('tReset').onclick=()=>{t0=Date.now()};
+  document.getElementById('svPdf').onclick=()=>{const c=window.syncHooks.lastVotes||{},a=c.agree||0,d=c.disagree||0,u=c.unsure||0,t=a+d+u,pc=n=>t?(Math.round(n/t*1000)/10)+'%':'-',now=new Date(),ds=`${now.getFullYear()}. ${now.getMonth()+1}. ${now.getDate()}. ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+   const w=window.open('','hwres');if(!w){alert('팝업이 차단되었습니다. 팝업을 허용해 주세요.');return}
+   w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>교원 동의 재설문 결과</title><style>body{font-family:'Malgun Gothic',sans-serif;margin:40px;color:#1E2232}h1{font-size:24px;margin:0 0 6px}p{margin:4px 0;font-size:15px}table{border-collapse:collapse;width:100%;margin-top:18px;font-size:16px}th,td{border:1px solid #999;padding:10px 14px;text-align:center}th{background:#E6E8EC}.bar{height:14px;background:#26318A}</style></head><body>
+<h1>IB DP 후보학교 신청 교원 동의 재설문 결과</h1><p>화원고등학교 · 출력 일시: ${ds}</p><p>문항: IB DP 후보학교 신청에 동의하십니까? (익명 응답)</p>
+<table><tr><th>응답</th><th>인원</th><th>비율</th></tr><tr><td>찬성</td><td>${a}명</td><td>${pc(a)}</td></tr><tr><td>반대</td><td>${d}명</td><td>${pc(d)}</td></tr><tr><td>모르겠다</td><td>${u}명</td><td>${pc(u)}</td></tr><tr><th>계</th><th>${t}명</th><th>${t?'100%':'-'}</th></tr></table>
+<p style="margin-top:14px;color:#555">비율은 응답자 기준이며 소수 첫째 자리에서 반올림했습니다.</p></body></html>`);w.document.close();setTimeout(()=>w.print(),400)};setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);document.getElementById('clock').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500)}
  document.getElementById('bn').onclick=next;document.getElementById('bp').onclick=prev;
  document.getElementById('deck').addEventListener('click',e=>{if(e.target.closest('#ctl'))return;const t=e.target.closest('[data-go]');if(t){show(S.findIndex(s=>s.id===t.dataset.go));return}const a=e.target.closest('.arr');if(a){photo(a.classList.contains('r')?1:-1);return}(e.clientX<innerWidth/4?prev:next)()});
  const start=S.findIndex(s=>'#'+s.id===location.hash);quiet=true;show(start>0?start:0);quiet=false;
