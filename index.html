@@ -31,8 +31,9 @@ button:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid var(
 .slide{position:absolute;inset:0;padding:120px 110px 70px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .35s}
 .slide.on{opacity:1;visibility:visible}
 .bar{position:absolute;left:0;right:0;top:0;height:92px;display:flex;align-items:flex-start;gap:28px;padding:0 48px;z-index:2;border-top:10px solid var(--navy)}
-.bar .logo{display:flex;align-items:center;gap:10px;font-family:'Do Hyeon';font-size:30px;margin-top:16px;white-space:nowrap}
-.bar .logo img{width:52px;height:52px;border-radius:50%;background:var(--peach)}
+.bar .logo{display:flex;align-items:center;gap:14px;font-family:'Do Hyeon';font-size:30px;margin-top:4px;white-space:nowrap}
+.bar .bq{width:80px;height:80px;background:#fff;border-radius:8px;padding:4px;border:1px solid var(--line);box-shadow:0 4px 10px -6px rgba(30,34,60,.4)}
+.bar .logo img:not(.bq){width:52px;height:52px;border-radius:50%;background:var(--peach)}
 .tabs{display:flex;gap:10px;margin-left:auto}
 .tab{position:relative;border:0;font-family:'Do Hyeon';font-size:26px;color:var(--ink);padding:14px 22px 12px;border-radius:0 0 10px 10px;background:var(--c);box-shadow:0 6px 10px -6px rgba(30,34,60,.35);transform:rotate(var(--r));transform-origin:top center;transition:padding .2s,box-shadow .2s;white-space:nowrap}
 .tab::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:rgba(255,255,255,.45)}
@@ -216,7 +217,7 @@ S.forEach(s=>{if(s.rp)s.pdf=s.rp+OFF;if(s.figs){const g=[];s.figs.forEach(f=>{co
 const pg=(n,w,h)=>`<div class="win"><div class="wtop"><i></i><i></i><i></i></div><div class="wbody"><img class="page" src="pages/p-${String(n).padStart(3,'0')}.jpg" alt="보고서 ${n}쪽" style="width:${w}px;height:${h}px"></div></div>`;
 const TABS=[['표지','s01','#FFE2A8',-1.5],['연구 과제','s02','#FFD0C2',1],['과제 1','t1a','#FFEFA0',-1],['과제 2','t2a','#CDEBC8',1.5],['과제 3','t3a','#CFE0F7',-1],['연구 방법·결과','s06','#E3D6F5',1],['결론·제언','s08','#FFD6E6',-1.5]];
 const secOf=id=>{let k=0;S.forEach(s=>{});const i=S.findIndex(s=>s.id===id);TABS.forEach((t,j)=>{if(S.findIndex(s=>s.id===t[1])<=i)k=j});return k};
-const bar=id=>`<div class="bar"><span class="logo"><img src="img/av1.png" alt="">화원고등학교</span><nav class="tabs">${TABS.map((t,j)=>`<button class="tab${secOf(id)===j?' on':''}" data-go="${t[1]}" style="--c:${t[2]};--r:${t[3]}deg">${t[0]}</button>`).join('')}</nav></div>`;
+const bar=id=>`<div class="bar"><span class="logo"><img class="bq" src="img/qr.png" alt="보고서 QR 코드">화원고등학교</span><nav class="tabs">${TABS.map((t,j)=>`<button class="tab${secOf(id)===j?' on':''}" data-go="${t[1]}" style="--c:${t[2]};--r:${t[3]}deg">${t[0]}</button>`).join('')}</nav></div>`;
 const R={
 cover:()=>`<p class="eb">2026 자율형 공립고 2.0 정책 연구학교 운영 결과 브리핑</p>
 <h1>지역사회 연계 학생 맞춤형 교육과정과 개념 기반 탐구 학습 모델 구축을 통한 <mark>미래 핵심 역량 강화 방안</mark></h1>
