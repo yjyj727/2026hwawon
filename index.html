@@ -355,7 +355,7 @@ window.resultPdf=()=>{const c=window.syncHooks.lastVotes||{},a=c.agree||0,d=c.di
    const w=window.open('','hwres');if(!w){alert('팝업이 차단되었습니다. 팝업을 허용해 주세요.');return}
    w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>교원 동의 재설문 결과</title><style>body{font-family:'Malgun Gothic',sans-serif;margin:40px;color:#1E2232}h1{font-size:24px;margin:0 0 6px}h2{font-size:18px;margin:26px 0 8px}p{margin:4px 0;font-size:15px}table{border-collapse:collapse;width:100%;font-size:16px}th,td{border:1px solid #999;padding:10px 14px;text-align:center}th{background:#E6E8EC}</style></head><body>
 <h1>IB DP 후보학교 신청 교원 동의 재설문 결과</h1><p>화원고등학교 · 출력 일시: ${ds}</p><p>문항: IB DP 후보학교 신청에 동의하십니까? (익명 응답)</p>
-<h2>1. 응답 현황</h2><table><tr><th>응답 인원</th><th>응답자(모르겠다 제외) 중 찬성 비율</th><th>응답자(모르겠다 제외) 중 반대 비율</th></tr><tr><td>${t}명</td><td>${ad?(a/ad*100).toFixed(1)+'%':'-'}</td><td>${ad?(d/ad*100).toFixed(1)+'%':'-'}</td></tr></table>
+<h2>1. 응답 현황</h2><table><tr><th>응답 인원</th><th>응답자 중 찬성 비율</th><th>응답자 중 반대 비율</th></tr><tr><td>${t}명</td><td>${ad?(a/ad*100).toFixed(1)+'%':'-'}</td><td>${ad?(d/ad*100).toFixed(1)+'%':'-'}</td></tr></table>
 <h2>2. 응답별 인원</h2><table><tr><th>찬성 인원</th><th>반대 인원</th><th>모르겠다 인원</th></tr><tr><td>${a}명</td><td>${d}명</td><td>${u}명</td></tr></table>
 <p style="margin-top:14px;color:#555">※ 찬성·반대 비율은 '모르겠다' 응답을 제외한 응답자(${ad}명) 기준이며, 소수점 둘째 자리에서 반올림하여 첫째 자리까지 표시했습니다.</p></body></html>`);w.document.close();setTimeout(()=>w.print(),400)};
 addEventListener('hashchange',()=>{const h=location.hash;if((h==='#admin')!==ADMIN||(h==='#presenter')!==PRES||(h==='#viewer'&&!VIEW))location.reload()});
