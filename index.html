@@ -133,6 +133,22 @@ body.admin #adm{display:block}body.admin #deck,body.admin #ctl{display:none}
 <p class="dh" style="margin:16px 0 6px">2. 응답별 인원</p><table class="adt"><tr><th>찬성 인원</th><th>반대 인원</th><th>모르겠다 인원</th></tr><tr><td id="aA"></td><td id="aD"></td><td id="aU"></td></tr></table></div>
 <div class="card row"><button id="admOpen" class="p">설문 열기</button><button id="admClose">설문 마감</button><button id="admPdf">결과 PDF</button><button id="admReset" class="d">응답 초기화</button></div></div>
 <p id="admMsg"></p></div>
+<style>
+.phil{flex:1;display:grid;grid-template-columns:780px 1fr;gap:48px;align-items:start}
+.sub2{font-family:'Do Hyeon';font-size:34px;color:var(--orange);margin:0 0 12px}
+.tl2 li{font-size:36px;grid-template-columns:120px 1fr}
+.a2{margin-top:22px;padding:22px 28px}.a2 h3{font-size:34px}
+.arow{display:flex;align-items:center;gap:30px}.a2 .big{font-size:110px;margin:4px 0 10px}
+.a2 .leg{flex:1}.a2 .leg p{font-size:32px}
+.mission{background:var(--card);border:1px solid var(--line);border-left:12px solid var(--navy);border-radius:20px;padding:28px 36px}
+.mission p:last-child{font-size:38px;line-height:1.7;margin:0;word-break:keep-all}
+.b3{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;align-items:stretch;margin-bottom:60px}
+.bc{background:var(--card);border:1px solid var(--line);border-top:12px solid var(--navy);border-radius:20px;padding:24px 30px}
+.tag2{font-family:'Do Hyeon';font-size:34px;color:var(--orange);margin:0 0 8px}
+.bn{font-family:'Do Hyeon';font-size:96px;line-height:1;color:var(--navy);margin:6px 0}
+.bl{font-size:32px;margin:0 0 14px;color:var(--soft)}
+.bc ul{margin:0;padding-left:30px;display:grid;gap:12px}.bc li{font-size:34px;line-height:1.4;word-break:keep-all}
+</style>
 <div id="deck">
 <div id="stage"></div>
 </div>
@@ -297,6 +313,7 @@ const S=[
  {id:'ib1',t:'ib1'},
  {id:'ib2',t:'ib2'},
  {id:'ib3',t:'ib3'},
+ {id:'ib4',t:'ib4'},
  {id:'sv',t:'survey'},
 ];
 S.forEach(s=>{if(s.rp)s.pdf=s.rp+OFF;if(s.figs){const g=[];s.figs.forEach(f=>{const n=f.imgs.length,per=n<=3?n:n===4?2:3;for(let i=0;i<n;i+=per)g.push({...f,imgs:f.imgs.slice(i,i+per)})});s.figs=g}});
@@ -334,13 +351,19 @@ sugg:()=>`<p class="eb">보고서 p.90–91 · 휴대폰 97–98쪽</p><h2>제�
 <p><b>나.</b> W.I.T.H·AI 융합교육을 학교 특화 모델로</p>
 <p><b>다.</b> 전문학습공동체 중심 교원 연구 내실화</p>
 <p><b>라.</b> 학생 성장과 수업 실천을 깊이 보는 후속 연구</p></div></div>`,
-ib1:()=>`<p class="eb">후보학교 진입 점검 기준(A·B·C)</p><h2>IB DP 후보학교 진입 준비 현황</h2><div class="crit">${[
- ['A','철학','사명문 수립 · 교원 동의 52.6%'],['B1','리더십과 구조','SLT 10명 + 교과 대표 7명'],['B2','자료 및 지원','교원 IB 연수 이수 66.7%'],['C1','협력적 계획','독서·수업 나눔 · 멘토링'],['C2','문서화된 교육과정','2022 개정·대구미래역량 기반 계획'],['C3','교수와 학습','개념 기반 수업 연구 · 월드스쿨 참관'],['C4','평가','교과별 전문가 컨설팅 (8. 12.)']
-].map(([a,b,c])=>`<div class="cr"><b>${a}</b><h3>${b}</h3><p>${c}</p></div>`).join('')}</div><img class="char" src="img/char2.png" alt="" style="width:150px;position:absolute;right:40px;bottom:30px">`,
-ib2:()=>`<p class="eb">A 철학 · IB 철학 공유 및 의견 수렴</p><h2>교원·학부모와 IB 철학을 공유하고 공감대 형성</h2><div class="two"><ul class="tl">
+ib1:()=>`<p class="eb">A 철학 · 학교 철학의 일치</p><h2>교원과 함께 세운 IB 철학과 학교 사명문</h2><div class="phil"><div><p class="sub2">교원 동의 및 사명문 수립 과정</p><ul class="tl tl2">
 <li><span>1월</span>부장교사 대상 IB 이해 연수</li><li><span>3월~</span>전문학습공동체 개념 기반 탐구 연구</li><li><span>4월</span>전 교원 IB 역량 강화 연수 (49명)</li><li><span>7월</span>인증 절차 안내 · 교원 동의 설문</li><li><span>8월</span>IB 철학을 반영한 학교 사명문 개발</li></ul>
-<div class="agree"><h3>교원 동의 설문 결과 (7월)</h3><p class="big">52.6%</p><div class="sbar"><i style="width:52.6%;background:var(--navy)"></i><i style="width:36.8%;background:var(--orange)"></i><i style="width:10.6%;background:#C9C3B5"></i></div><div class="leg"><p>동의<b>30명 (52.6%)</b></p><p>반대<b>21명 (36.8%)</b></p><p>미응답<b>6명 (10.5%)</b></p></div></div></div><img class="char" src="img/char3.png" alt="" style="width:140px;position:absolute;left:40px;bottom:30px">`,
-ib3:()=>`<p class="eb">향후 계획</p><h2>IB 월드스쿨 인증 타임라인과 준비 과제</h2><div class="road">${[['2026. 1~2','후보학교 신청'],['2027. 3.','후보학교 진입'],['2028. 5.','인증 심사'],['2028. 12.','월드스쿨 선포식'],['2029','Pre-DP 운영'],['2030','IBDP 1기 시작']].map(([a,b])=>`<div><span>${a}</span><p>${b}</p></div>`).join('')}</div>
+<div class="agree a2"><h3>교원 동의 설문 결과 (7월)</h3><div class="arow"><p class="big">52.6%</p><div class="leg"><p>동의<b>30명</b></p><p>반대<b>21명</b></p><p>미응답<b>6명</b></p></div></div><div class="sbar"><i style="width:52.6%;background:var(--navy)"></i><i style="width:36.8%;background:var(--orange)"></i><i style="width:10.6%;background:#C9C3B5"></i></div></div></div>
+<div class="mission"><p class="sub2">학교 사명문</p><p>화원고등학교는 한 명의 학생도 소외되지 않는 배움 속에서 학생들이 자주적으로 탐구하고, 창의적으로 사고하며, 조화롭게 소통하고 협력할 수 있는 교육 환경을 조성합니다. 지역사회에 뿌리를 두고 세계와 연결되는 배움을 통해 올바른 인성과 미래 역량을 갖추고, 자신과 공동체의 더 나은 미래를 만들어가는 책임 있는 평생학습자로 성장하도록 지원합니다.</p></div></div><img class="char" src="img/char2.png" alt="" style="width:130px;position:absolute;right:36px;bottom:24px">`,
+ib2:()=>`<p class="eb">B1 리더십과 구조 · B2 자료 및 지원</p><h2>IB 운영을 이끄는 조직과 자원</h2><div class="b3">
+<div class="bc"><p class="tag2">B1 리더십과 구조</p><p class="bn">17명</p><p class="bl">PLT = SLT 10명 + 교과 대표 7명</p><ul><li>SLT: 교장, 교감, 행정실장, 수석교사, 부장교사 6명</li><li>교과 대표: 국어·수학·영어·사회·과학</li><li>교장 IBO DP Head of School 워크숍 이수 (2025)</li></ul></div>
+<div class="bc"><p class="tag2">B2 인적 자원</p><p class="bn">66.7%</p><p class="bl">교원 IB 연수 이수율 (38명 / 57명)</p><ul><li>9. 8. 57.9% → 11. 22. 66.7%</li><li>IBO 워크숍: 2026 상반기 2명 · 하반기 6명 이수</li><li>2027 상반기 8명 이수 예정</li></ul></div>
+<div class="bc"><p class="tag2">B2 물리적 자원</p><p class="bn">3가지</p><p class="bl">탐구를 지원하는 학습 공간과 자원</p><ul><li>과학실 4개: 실험·탐구 중심 수업</li><li>도서실: 탐구 학습과 자료 탐색</li><li>DBpia: 온라인 학술 논문 탐색</li></ul></div></div><img class="char" src="img/char3.png" alt="" style="width:130px;position:absolute;right:36px;bottom:24px">`,
+ib3:()=>`<p class="eb">C1 협력적 계획 · C2 문서화된 교육과정 · C3 교수와 학습 · C4 평가</p><h2>교육과정에 기반한 수업·평가 설계와 실천</h2><div class="b3">
+<div class="bc"><p class="tag2">C1 협력적 계획</p><ul><li>전문학습공동체: 1학기 2주 1회 정기 협의, 공동 독서·연구</li><li>수업 나눔·성찰: 개념 기반 탐구 관점의 수업 사례 공유</li><li>자공고 2.0 수업·평가 혁신 지원 멘토링: 학교형 1팀, 교과형 4팀</li></ul></div>
+<div class="bc"><p class="tag2">C2 문서화된 교육과정</p><ul><li>2022 개정 교육과정 및 대구미래역량 기반 교육과정 각론을 바탕으로</li><li>교수·학습 계획과 평가 계획 작성</li></ul></div>
+<div class="bc"><p class="tag2">C3 교수와 학습 · C4 평가</p><ul><li>전문학습공동체를 통한 개념 기반 수업·평가 연구</li><li>IB 월드스쿨 수업 참관 (5월·9월)</li><li>교과별 전문가 컨설팅 (8. 12., 15개 교과): 2학기 평가·수업 계획 개선</li></ul></div></div><img class="char" src="img/char4.png" alt="" style="width:130px;position:absolute;right:36px;bottom:24px">`,
+ib4:()=>`<p class="eb">향후 계획</p><h2>IB 월드스쿨 인증 타임라인과 준비 과제</h2><div class="road">${[['2026. 12.','후보학교 신청'],['2027. 3.','후보학교 진입'],['2028. 5.','인증 심사'],['2028. 12.','월드스쿨 선포식'],['2029','Pre-DP 운영'],['2030','IBDP 1기 시작']].map(([a,b])=>`<div><span>${a}</span><p>${b}</p></div>`).join('')}</div>
 <div class="tasks5">${[['교원 전문성 신장','전문학습공동체·대구형 표준화 연수·IBO 워크숍 확대'],['교과군별 담당 교원 확보','DP 교과군별 담당 교원 확보 및 배치'],['협업 체계 확장','전문학습공동체 중심 교사 간 협업 확장'],['탐구 학습 공간 확충','도서관·전시 공간·소규모 학습 공간'],['IB 철학 공유 확대','학생·학부모·교원과 IB 철학 공유']].map(([a,b])=>`<div><h3>${a}</h3><p>${b}</p></div>`).join('')}</div>`,
 survey:()=>`<p class="eb">교원 동의 재설문 · 익명</p><h2>IB DP 후보학교 신청에 동의하십니까?</h2><div class="sv"><div class="opts">${[['agree','찬성','var(--navy)'],['disagree','반대','var(--orange)'],['unsure','모르겠다','#9A93A8']].map(([k,l,c])=>`<div class="opt"><i class="bar" data-k="${k}" style="background:${c}"></i><h3>${l}</h3><span class="pc" data-pc="${k}"></span><span class="n" data-n="${k}">0</span></div>`).join('')}</div>
 <div class="svq"><img src="img/qr.png" alt="설문 QR 코드"><p>휴대폰 보고서 화면이<br>설문으로 바뀝니다</p><p class="cnt" id="svCount"></p></div></div>`,
@@ -378,7 +401,7 @@ if(!VIEW&&!ADMIN){
  const fitFigs=el=>{el.querySelectorAll('.frame').forEach(fr=>{const W=fr.clientWidth-40,H=fr.clientHeight-40;fr.querySelectorAll('.fig').forEach(f=>{const im=[...f.querySelectorAll('img')],g=14*(im.length-1),sum=im.reduce((a,i)=>a+(ASP[i.getAttribute('src')]||1.5),0),h=Math.max(10,Math.min(H,(W-g)/sum));im.forEach(i=>{const a=ASP[i.getAttribute('src')]||1.5;i.style.height=h+'px';i.style.width=(h*a)+'px'})})})};
  const pageNow=()=>{const s=S[cur];return s.t==='item'?(fi===0?s.rp:s.figs[fi-1].p)+OFF:(s.pdf??null)};
  let quiet=false;const bc=('BroadcastChannel' in window)?new BroadcastChannel('hw2026'):null;
- const title=s=>s.t==='item'?s.eb+' '+s.h:({cover:'표지',tasks:'연구 과제와 중점 운영 내용',method:'연구 방법',result:'연구 결과 요약',concl:'결론',sugg:'제언',end:'마무리',ib1:'IB DP 후보학교 진입 준비 현황',ib2:'IB 철학 공유 및 교원 동의',ib3:'IB 월드스쿨 인증 타임라인',survey:'교원 동의 재설문'})[s.t];
+ const title=s=>s.t==='item'?s.eb+' '+s.h:({cover:'표지',tasks:'연구 과제와 중점 운영 내용',method:'연구 방법',result:'연구 결과 요약',concl:'결론',sugg:'제언',end:'마무리',ib1:'A 철학 · 교원 동의와 사명문',ib2:'B1~B2 조직과 자원',ib3:'C1~C4 수업·평가 설계와 실천',ib4:'IB 월드스쿨 인증 타임라인',survey:'교원 동의 재설문'})[s.t];
  const fitNote=()=>{const ta=document.getElementById('note');if(!ta)return;let f=22;ta.style.fontSize=f+'px';while(ta.scrollHeight>ta.clientHeight+2&&f>15){f--;ta.style.fontSize=f+'px'}};addEventListener('resize',()=>PRES&&fitNote());
  const ptick=()=>{if(!PRES)return;const s=S[cur],ta=document.getElementById('note');let v=null;try{v=localStorage.getItem('note:'+s.id)}catch(e){}if(ta.dataset.id!==s.id){ta.value=v??NOTES[s.id]??'';ta.dataset.id=s.id}fitNote();document.getElementById('pTitle').textContent=`${cur+1} / ${S.length} · ${title(s)}`;document.getElementById('pStep').textContent=s.t==='item'?(fi===0?'보고서 시작 쪽':`사진 ${fi} / ${s.figs.length}`):'';if(s.t==='survey'&&window.syncHooks.onVotes)window.syncHooks.onVotes(window.syncHooks.lastVotes||{});const n=S[cur+1];document.getElementById('pNextT').textContent=n?'다음: '+title(n):'마지막 슬라이드'};
  const send=()=>{ptick();if(bc&&!quiet)bc.postMessage({cur,fi});if(room&&live)room.emit('go',{s:cur,p:pageNow()}).catch(()=>{});if(window.syncHooks.send)window.syncHooks.send(cur,pageNow(),S[cur].t==='survey'?(fi===0?'survey':'result'):'');if(S[cur].t==='survey'&&window.syncHooks.surveyOpen)window.syncHooks.surveyOpen(fi===0)};
