@@ -124,9 +124,15 @@ tr:last-child td{border-bottom:0}
 #ctl .st{color:var(--soft);white-space:nowrap;padding:0 4px}
 #ctl .dot{width:10px;height:10px;border-radius:50%;background:#B9B4C4;display:inline-block;margin-right:6px}
 #ctl .dot.live{background:#2E9B5E}
+#lg{position:fixed;right:16px;bottom:72px;z-index:6;display:none;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;width:280px;box-shadow:0 12px 30px -12px rgba(30,34,60,.5);font-size:15px}
+#lg input{min-height:40px;font-size:16px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:#fff;color:var(--ink)}
+#lg button{min-height:40px;border:0;border-radius:8px;background:var(--navy);color:#fff;font-size:15px}
+#lg .err{color:#B3261E;min-height:1em;margin:0}
 </style>
+<form id="lg"><input id="lgE" type="email" placeholder="이메일" autocomplete="username"><input id="lgP" type="password" placeholder="비밀번호" autocomplete="current-password"><button type="submit">로그인</button><p class="err" id="lgErr"></p></form>
 <div id="ctl">
 <span class="st"><span class="dot" id="dot"></span><span id="sync">동기화 준비 중</span></span>
+<button id="login" style="display:none;width:auto;padding:0 12px">발표자 로그인</button>
 <button id="bp" aria-label="이전">‹</button><span class="st" id="num">1 / 19</span><button id="bn" aria-label="다음">›</button>
 </div>
 
@@ -226,6 +232,7 @@ end:()=>`<p class="msg">함께해 주셔서 감사합니다</p><div class="qrc">
 };
 const PHONE=matchMedia('(max-width: 820px)').matches||(matchMedia('(pointer: coarse)').matches&&matchMedia('(orientation: portrait)').matches);
 const VIEW=location.hash==='#viewer'||(PHONE&&location.hash!=='#slides');
+window.syncHooks={view:VIEW};
 let room=null, live=false;
 const status=(t,ok)=>{const a=document.getElementById(VIEW?'vst':'sync');if(a)a.textContent=t;const d=document.getElementById('dot');if(d)d.classList.toggle('live',!!ok)};
 
@@ -238,7 +245,8 @@ if(!VIEW){
  const setFig=()=>{const s=S[cur];if(s.t!=='item')return;const el=els[cur],k=Math.max(0,fi-1);fitFigs(el);el.querySelectorAll('.fig').forEach((f,i)=>f.classList.toggle('on',i===k));el.querySelectorAll('.dots i').forEach((d,i)=>d.classList.toggle('on',i===k));const f=s.figs[k];el.querySelector('.fcap').textContent=f.cap;el.querySelector('.fpg').textContent=`사진 ${k+1} / ${s.figs.length}`;const p=fi===0?s.rp:f.p;el.querySelector('.rtag').textContent=rp(p);el.querySelector('.rpage').src=`pages/p-${String(p+OFF).padStart(3,'0')}.jpg`};
  const fitFigs=el=>{el.querySelectorAll('.frame').forEach(fr=>{const W=fr.clientWidth-40,H=fr.clientHeight-40;fr.querySelectorAll('.fig').forEach(f=>{const im=[...f.querySelectorAll('img')],g=14*(im.length-1),sum=im.reduce((a,i)=>a+(ASP[i.getAttribute('src')]||1.5),0),h=Math.max(10,Math.min(H,(W-g)/sum));im.forEach(i=>{const a=ASP[i.getAttribute('src')]||1.5;i.style.height=h+'px';i.style.width=(h*a)+'px'})})})};
  const pageNow=()=>{const s=S[cur];return s.t==='item'?(fi===0?s.rp:s.figs[fi-1].p)+OFF:s.pdf};
- const send=()=>{if(room&&live)room.emit('go',{s:cur,p:pageNow()}).catch(()=>{})};
+ const send=()=>{if(room&&live)room.emit('go',{s:cur,p:pageNow()}).catch(()=>{});if(window.syncHooks.send)window.syncHooks.send(cur,pageNow())};
+ window.syncHooks.status=status;window.syncHooks.resend=()=>send();
  const show=(i,f)=>{cur=Math.max(0,Math.min(S.length-1,i));fi=f??0;els.forEach((e,k)=>e.classList.toggle('on',k===cur));setFig();document.getElementById('num').textContent=`${cur+1} / ${S.length}`;try{history.replaceState(null,'','#'+S[cur].id)}catch(e){}send()};
  const next=()=>{const s=S[cur];if(s.t==='item'&&fi<s.figs.length){fi++;setFig();send()}else if(cur<S.length-1)show(cur+1,0)};
  const prev=()=>{const s=S[cur];if(s.t==='item'&&fi>0){fi--;setFig();send()}else if(cur>0){const p=S[cur-1];show(cur-1,p.t==='item'?p.figs.length:0)}};
@@ -266,6 +274,7 @@ if(!VIEW){
  sel.onchange=()=>{if(sel.value)goPage(+sel.value,true);sel.value=''};
  const fb=document.getElementById('follow');let follow=true,last=null;
  fb.onclick=()=>{follow=!follow;fb.setAttribute('aria-pressed',follow);if(follow&&last)goPage(last,true)};
+ window.syncHooks.status=status;window.syncHooks.onRemote=p=>{p=Number(p);if(!(p>=1&&p<=N))return;last=p;if(follow)goPage(p,true)};
  status('연결 확인 중');
  (async()=>{try{room=await window.claude?.use('room')}catch(e){room=null}
   if(!room){status('자동 동기화를 쓸 수 없어요. 위 목록에서 슬라이드를 고르세요');return}
@@ -274,6 +283,32 @@ if(!VIEW){
  })();
 }
 }
+</script>
+<script type="module">
+const cfg={apiKey:"AIzaSyAOZ3f2U44G_aqlvLpZrkYC4dpBi2zofhg",authDomain:"hwawon2026-1f125.firebaseapp.com",databaseURL:"https://hwawon2026-1f125-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"hwawon2026-1f125",storageBucket:"hwawon2026-1f125.firebasestorage.app",messagingSenderId:"539235427146",appId:"1:539235427146:web:677f213944affffe86d7b3"};
+const V="13.4.0",B=`https://www.gstatic.com/firebasejs/${V}/`;
+try{
+ const {initializeApp}=await import(B+"firebase-app.js");
+ const {getDatabase,ref,set,onValue}=await import(B+"firebase-database.js");
+ const {getAuth,onAuthStateChanged,signInWithEmailAndPassword}=await import(B+"firebase-auth.js");
+ const app=initializeApp(cfg),db=getDatabase(app),auth=getAuth(app),H=window.syncHooks,live=ref(db,"live");
+ const conn=ref(db,".info/connected");let online=false;
+ if(H.view){
+  onValue(conn,s=>{online=!!s.val();H.status(online?"발표와 연결됨":"연결 중…",online)});
+  onValue(live,s=>{const v=s.val();if(v&&v.p)H.onRemote&&H.onRemote(v.p)});
+ }else{
+  const lb=document.getElementById("login"),lg=document.getElementById("lg"),err=document.getElementById("lgErr");
+  let user=null;
+  const upd=()=>H.status(user?(online?"휴대폰 동기화 중":"동기화 연결 중…"):"발표자 로그인 필요",user&&online);
+  onValue(conn,s=>{online=!!s.val();upd()});
+  onAuthStateChanged(auth,u=>{user=u;lb.style.display=u?"none":"";if(u){lg.style.display="none";H.resend()}upd()});
+  H.send=(s,p)=>{if(user)set(live,{s,p,t:Date.now()}).catch(e=>H.status("동기화 실패: "+e.code,false))};
+  lb.onclick=e=>{e.stopPropagation();lg.style.display=lg.style.display==="flex"?"none":"flex";document.getElementById("lgE").focus()};
+  lg.addEventListener("click",e=>e.stopPropagation());
+  lg.addEventListener("keydown",e=>e.stopPropagation());
+  lg.onsubmit=async e=>{e.preventDefault();err.textContent="";try{await signInWithEmailAndPassword(auth,document.getElementById("lgE").value.trim(),document.getElementById("lgP").value)}catch(x){err.textContent="로그인 실패: 이메일과 비밀번호를 확인하세요"}};
+ }
+}catch(e){console.warn("firebase off",e)}
 </script>
 </body>
 </html>
