@@ -118,7 +118,7 @@ body.admin #adm{display:block}body.admin #deck,body.admin #ctl{display:none}
 #adm h1{font-size:30px;margin:0 0 4px}#adm .q{color:var(--soft);margin:0 0 18px}
 #adm .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
 #adm table{width:100%;border-collapse:collapse;font-size:20px}#adm td,#adm th{padding:10px;border-bottom:1px solid var(--line);text-align:left}
-#adm td:last-child,#adm th:last-child{text-align:right}
+#adm .adt td,#adm .adt th{text-align:center}#adm small{font-size:13px;font-weight:400}
 #adm .row{display:flex;flex-wrap:wrap;gap:8px}
 #adm button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px}
 #adm button.p{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -129,7 +129,8 @@ body.admin #adm{display:block}body.admin #deck,body.admin #ctl{display:none}
 <div id="adm"><h1 class="dh">교원 동의 재설문 · 관리자</h1><p class="q">IB DP 후보학교 신청에 동의하십니까? (익명)</p>
 <form class="card" id="admLogin"><input id="admE" type="email" placeholder="발표자 이메일" autocomplete="username"><input id="admP" type="password" placeholder="비밀번호" autocomplete="current-password"><button class="p" type="submit">로그인</button></form>
 <div id="admBody" hidden><div class="card"><p id="admState" class="dh" style="margin:0 0 8px;font-size:22px"></p>
-<table><tr><th>응답</th><th>인원</th><th>비율</th></tr><tr><td>찬성</td><td id="aA"></td><td id="pA"></td></tr><tr><td>반대</td><td id="aD"></td><td id="pD"></td></tr><tr><td>모르겠다</td><td id="aU"></td><td id="pU"></td></tr><tr><th>계</th><th id="aT"></th><th></th></tr></table></div>
+<p class="dh" style="margin:6px 0">1. 응답 현황</p><table class="adt"><tr><th>응답 인원</th><th>찬성 비율<br><small>(모르겠다 제외)</small></th><th>반대 비율<br><small>(모르겠다 제외)</small></th></tr><tr><td id="aT"></td><td id="pA"></td><td id="pD"></td></tr></table>
+<p class="dh" style="margin:16px 0 6px">2. 응답별 인원</p><table class="adt"><tr><th>찬성 인원</th><th>반대 인원</th><th>모르겠다 인원</th></tr><tr><td id="aA"></td><td id="aD"></td><td id="aU"></td></tr></table></div>
 <div class="card row"><button id="admOpen" class="p">설문 열기</button><button id="admClose">설문 마감</button><button id="admPdf">결과 PDF</button><button id="admReset" class="d">응답 초기화</button></div></div>
 <p id="admMsg"></p></div>
 <div id="deck">
@@ -363,7 +364,7 @@ const status=(t,ok)=>{const a=document.getElementById(VIEW?'vst':'sync');if(a)a.
 
 if(ADMIN){document.body.classList.add('admin');
  const set=(id,v)=>document.getElementById(id).textContent=v;
- window.syncHooks.onAdmin=(c,open)=>{const a=c.agree||0,d=c.disagree||0,u=c.unsure||0,t=a+d+u,pc=n=>t?(n/t*100).toFixed(1)+'%':'-';set('aA',a+'명');set('aD',d+'명');set('aU',u+'명');set('aT',t+'명');set('pA',pc(a));set('pD',pc(d));set('pU',pc(u));set('admState',open?'설문 진행 중':'설문 마감됨')};
+ window.syncHooks.onAdmin=(c,open)=>{const a=c.agree||0,d=c.disagree||0,u=c.unsure||0,t=a+d+u,ad=a+d,pc=n=>ad?(n/ad*100).toFixed(1)+'%':'-';set('aA',a+'명');set('aD',d+'명');set('aU',u+'명');set('aT',t+'명');set('pA',pc(a));set('pD',pc(d));set('admState',open?'설문 진행 중':'설문 마감됨')};
  document.getElementById('admPdf').onclick=()=>window.resultPdf();
 }
 if(!VIEW&&!ADMIN){
