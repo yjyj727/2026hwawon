@@ -133,7 +133,7 @@ body.admin #adm{display:block}body.admin #deck,body.admin #ctl{display:none}
 <div id="adm"><h1 class="dh">교원 동의 재설문 · 관리자</h1><p class="q">IB DP 후보학교 신청에 동의하십니까? (익명)</p>
 <form class="card" id="admLogin"><input id="admE" type="email" placeholder="발표자 이메일" autocomplete="username"><input id="admP" type="password" placeholder="비밀번호" autocomplete="current-password"><button class="p" type="submit">로그인</button></form>
 <div id="admBody" hidden><div class="card"><p id="admState" class="dh" style="margin:0 0 8px;font-size:22px"></p>
-<p class="dh" style="margin:6px 0">1. 응답 현황</p><table class="adt"><tr><th>응답 인원</th><th>찬성 비율<br><small>(모르겠다 제외)</small></th><th>반대 비율<br><small>(모르겠다 제외)</small></th></tr><tr><td id="aT"></td><td id="pA"></td><td id="pD"></td></tr></table>
+<p class="dh" style="margin:6px 0">1. 응답 현황</p><table class="adt"><tr><th>응답 인원</th><th>찬성 비율</th><th>반대 비율</th></tr><tr><td id="aT"></td><td id="pA"></td><td id="pD"></td></tr></table>
 <p class="dh" style="margin:16px 0 6px">2. 응답별 인원</p><table class="adt"><tr><th>찬성 인원</th><th>반대 인원</th><th>모르겠다 인원</th></tr><tr><td id="aA"></td><td id="aD"></td><td id="aU"></td></tr></table></div>
 <div class="card row"><button id="admOpen" class="p">설문 열기</button><button id="admClose">설문 마감</button><button id="admPdf">결과 PDF</button><button id="admReset" class="d">응답 초기화</button></div></div>
 <p id="admMsg"></p></div>
@@ -382,16 +382,16 @@ window.resultPdf=()=>{const c=window.syncHooks.lastVotes||{},a=c.agree||0,d=c.di
    const w=window.open('','hwres');if(!w){alert('팝업이 차단되었습니다. 팝업을 허용해 주세요.');return}
    w.document.write(`<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>교원 동의 재설문 결과</title><style>body{font-family:'Malgun Gothic',sans-serif;margin:40px;color:#1E2232}h1{font-size:24px;margin:0 0 6px}h2{font-size:18px;margin:26px 0 8px}p{margin:4px 0;font-size:15px}table{border-collapse:collapse;width:100%;font-size:16px}th,td{border:1px solid #999;padding:10px 14px;text-align:center}th{background:#E6E8EC}</style></head><body>
 <h1>IB DP 후보학교 신청 교원 동의 재설문 결과</h1><p>화원고등학교 · 출력 일시: ${ds}</p><p>문항: IB DP 후보학교 신청에 동의하십니까? (익명 응답)</p>
-<h2>1. 응답 현황</h2><table><tr><th>응답 인원</th><th>응답자 중 찬성 비율</th><th>응답자 중 반대 비율</th></tr><tr><td>${t}명</td><td>${ad?(a/ad*100).toFixed(1)+'%':'-'}</td><td>${ad?(d/ad*100).toFixed(1)+'%':'-'}</td></tr></table>
+<h2>1. 응답 현황</h2><table><tr><th>응답 인원</th><th>응답자 중 찬성 비율</th><th>응답자 중 반대 비율</th></tr><tr><td>${t}명</td><td>${pc(a)}</td><td>${pc(d)}</td></tr></table>
 <h2>2. 응답별 인원</h2><table><tr><th>찬성 인원</th><th>반대 인원</th><th>모르겠다 인원</th></tr><tr><td>${a}명</td><td>${d}명</td><td>${u}명</td></tr></table>
-<p style="margin-top:14px;color:#555">※ 찬성·반대 비율은 '모르겠다' 응답을 제외한 응답자(${ad}명) 기준이며, 소수점 둘째 자리에서 반올림하여 첫째 자리까지 표시했습니다.</p></body></html>`);w.document.close();setTimeout(()=>w.print(),400)};
+<p style="margin-top:14px;color:#555">※ 찬성·반대 비율은 전체 응답 인원(${t}명) 기준이며, 소수점 둘째 자리에서 반올림하여 첫째 자리까지 표시했습니다.</p></body></html>`);w.document.close();setTimeout(()=>w.print(),400)};
 addEventListener('hashchange',()=>{const h=location.hash;if((h==='#admin')!==ADMIN||(h==='#presenter')!==PRES||(h==='#viewer'&&!VIEW))location.reload()});
 let room=null, live=false;
 const status=(t,ok)=>{const a=document.getElementById(VIEW?'vst':'sync');if(a)a.textContent=t;const d=document.getElementById('dot');if(d)d.classList.toggle('live',!!ok)};
 
 if(ADMIN){document.body.classList.add('admin');
  const set=(id,v)=>document.getElementById(id).textContent=v;
- window.syncHooks.onAdmin=(c,open)=>{const a=c.agree||0,d=c.disagree||0,u=c.unsure||0,t=a+d+u,ad=a+d,pc=n=>ad?(n/ad*100).toFixed(1)+'%':'-';set('aA',a+'명');set('aD',d+'명');set('aU',u+'명');set('aT',t+'명');set('pA',pc(a));set('pD',pc(d));set('admState',open?'설문 진행 중':'설문 마감됨')};
+ window.syncHooks.onAdmin=(c,open)=>{const a=c.agree||0,d=c.disagree||0,u=c.unsure||0,t=a+d+u,ad=a+d,pc=n=>t?(n/t*100).toFixed(1)+'%':'-';set('aA',a+'명');set('aD',d+'명');set('aU',u+'명');set('aT',t+'명');set('pA',pc(a));set('pD',pc(d));set('admState',open?'설문 진행 중':'설문 마감됨')};
  document.getElementById('admPdf').onclick=()=>window.resultPdf();
 }
 if(!VIEW&&!ADMIN){
